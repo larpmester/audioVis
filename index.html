@@ -4,13 +4,27 @@
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
     <link rel="stylesheet" href="./styles.css">
+    <style>
+        #btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+        .wrapper {
+            text-align: right;
+        }
+    </style>
 </head>
 <body>
-    <audio id="audio" loop autoplay hidden controls src="./song.mp3"></audio>
+    <audio id="audio" loop auto controls hidden src="song.mp3"></audio>
+    <div class="wrapper">
+    <button id="btn">Start</button>
+    </div>
     <div>
     <canvas id="canvas"></canvas>
     </div>
     <script>
+        const button = document.getElementById("btn");
         const audio = document.getElementById("audio"); // you play audio through this
         const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
         const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
@@ -19,6 +33,14 @@
         let audioCtx; // lets us interact with the browser's audio
         let analyzer; // the audio analyzer!
         let data; // frequency data
+        button.onclick = async () => {
+            try {
+                await audio.play();
+                button.hidden = true;
+            } catch (error) {
+                console.error(error);
+            }
+        };
         audio.onplay = () => { // upon playing the song
             if (!audioCtx) { // make sure everything is only initialized once
                 audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
